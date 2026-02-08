@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View User</title>
+</head>
+
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    table {
+        border-collapse: collapse;
+        background-color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        min-width: 500px;
+    }
+
+    th {
+        background-color: #007bff;
+        color: white;
+        padding: 14px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+       h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+
+</style>
+
+<body>
+
+
+
+    {% if users %}
+    <div class="container">
+        <h1>View Users</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Firstname</th>
+                    <th>Lastname</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.first_name }}</td>
+                    <td>{{ u.last_name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                        <a href="{% url 'edit_user' u.id %}">Edit</a>
+                        |
+                        <a href="{% url 'delete_user' u.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table><br>
+
+        <a href="{% url 'registration' %}">Regitser page</a>
+
+
+    </div>
+    {% else %}
+    <p>No users found</p>
+    {% endif %}
+
+
+</body>
+
+</html>
